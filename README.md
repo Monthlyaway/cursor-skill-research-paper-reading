@@ -4,7 +4,16 @@ Structured reading notes for research papers (PDF/text): reader-first order (com
 
 ## Quick install (personal skills)
 
-Clone this repo and link or copy the skill into your Cursor personal skills directory:
+**Option A — install script (after clone):**
+
+```bash
+git clone https://github.com/Monthlyaway/cursor-skill-research-paper-reading.git
+cd cursor-skill-research-paper-reading
+chmod +x scripts/install.sh
+./scripts/install.sh
+```
+
+**Option B — symlink manually:**
 
 ```bash
 git clone https://github.com/Monthlyaway/cursor-skill-research-paper-reading.git
@@ -13,7 +22,7 @@ mkdir -p ~/.cursor/skills
 ln -sf "$(pwd)/research-paper-reading" ~/.cursor/skills/research-paper-reading
 ```
 
-On Windows (PowerShell), use `Copy-Item` instead of `ln -sf`, or use WSL and the same `ln` command.
+On Windows (PowerShell), copy `research-paper-reading` into `%USERPROFILE%\.cursor\skills\research-paper-reading`, or use WSL and the script above.
 
 ### Project-level install (share with the repo)
 
@@ -50,6 +59,19 @@ cd cursor-skill-research-paper-reading && git pull
 ```
 
 If you used a symlink, `~/.cursor/skills/research-paper-reading` points at the cloned skill and updates with `git pull`.
+
+## Maintainer: publish to GitHub
+
+This repo is ready to push; create the remote repository once (empty, no README), then:
+
+```bash
+cd cursor-skill-research-paper-reading
+git remote add origin https://github.com/Monthlyaway/cursor-skill-research-paper-reading.git   # if not already added
+git branch -M main
+git push -u origin main
+```
+
+Use GitHub CLI (`gh auth login`), SSH keys, or HTTPS with a credential helper. **Do not** embed personal access tokens in the remote URL (they leak via `git remote -v` and shell history). If a token was ever committed or pasted into a URL, **revoke it** on GitHub and create a new token.
 
 ## License
 
